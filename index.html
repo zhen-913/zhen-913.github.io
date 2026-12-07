@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>米飛兔粉絲小站 | Miffy Fan Page</title>
+  <style>
+    :root {
+      --red: #e2382b;
+      --blue: #1f5fa8;
+      --yellow: #f7c51e;
+      --green: #2f9a4b;
+      --orange: #f08a24;
+      --ink: #1d1d1d;
+      --paper: #fffdf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+
+    /* 導覽列 */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 6vw;
+      background: var(--paper);
+      border-bottom: 4px solid var(--ink);
+    }
+    .logo { font-weight: 900; font-size: 1.3rem; letter-spacing: 1px; }
+    .logo span { color: var(--red); }
+    nav ul { display: flex; gap: 22px; list-style: none; }
+    nav a { text-decoration: none; font-weight: 700; }
+    nav a:hover { color: var(--blue); }
+
+    /* 主視覺 */
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 1fr; align-items: center;
+      gap: 40px; padding: 70px 6vw;
+      background: var(--yellow);
+      border-bottom: 4px solid var(--ink);
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.2; margin-bottom: 18px; }
+    .hero p { font-size: 1.15rem; max-width: 520px; margin-bottom: 26px; }
+    .btn {
+      display: inline-block; padding: 12px 28px;
+      background: var(--red); color: #fff; font-weight: 800;
+      border: 3px solid var(--ink); border-radius: 999px;
+      text-decoration: none; box-shadow: 4px 4px 0 var(--ink);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .hero-art { display: flex; justify-content: center; }
+    .hero-art svg { width: min(340px, 80%); height: auto; animation: bob 3s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-12px); } }
+
+    section { padding: 70px 6vw; }
+    h2 { font-size: 2rem; margin-bottom: 28px; display: flex; align-items: center; gap: 12px; }
+    h2::before {
+      content: ""; width: 22px; height: 22px; border-radius: 50%;
+      background: var(--red); border: 3px solid var(--ink);
+    }
+
+    /* 關於 */
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+    .card {
+      background: #fff; border: 3px solid var(--ink); border-radius: 18px;
+      padding: 24px; box-shadow: 6px 6px 0 var(--ink);
+    }
+    .card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+    .card .tag {
+      display: inline-block; font-size: .8rem; font-weight: 800; color: #fff;
+      padding: 2px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+
+    /* 時間軸 */
+    .timeline { border-left: 4px solid var(--ink); margin-left: 10px; }
+    .timeline li { list-style: none; position: relative; padding: 0 0 26px 30px; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -14px; top: 4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 3px solid var(--ink); background: var(--yellow);
+    }
+    .timeline li:nth-child(2n)::before { background: var(--blue); }
+    .timeline li:nth-child(3n)::before { background: var(--green); }
+    .timeline strong { font-size: 1.15rem; margin-right: 8px; }
+
+    /* 朋友 */
+    .friends { background: #eaf2fb; border-top: 4px solid var(--ink); border-bottom: 4px solid var(--ink); }
+    .friend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+    .friend {
+      text-align: center; background: #fff; border: 3px solid var(--ink);
+      border-radius: 18px; padding: 22px 16px;
+    }
+    .dot {
+      width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%;
+      border: 3px solid var(--ink); display: grid; place-items: center;
+      font-size: 1.8rem;
+    }
+
+    /* 色彩 */
+    .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
+    .swatch {
+      height: 130px; border: 3px solid var(--ink); border-radius: 16px;
+      display: flex; align-items: flex-end; padding: 12px;
+      color: #fff; font-weight: 800; cursor: pointer; transition: transform .15s;
+    }
+    .swatch:hover { transform: rotate(-3deg) scale(1.04); }
+
+    footer {
+      background: var(--ink); color: #fff; text-align: center;
+      padding: 30px 6vw; font-size: .9rem;
+    }
+    footer p + p { opacity: .7; margin-top: 6px; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-inline: auto; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">米飛兔<span>粉絲小站</span></div>
+    <ul>
+      <li><a href="#about">認識米飛</a></li>
+      <li><a href="#history">歷史</a></li>
+      <li><a href="#friends">朋友們</a></li>
+      <li><a href="#colors">繪本色彩</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>嗨！一起走進<br />米飛兔的簡單世界</h1>
+      <p>來自荷蘭的小兔子米飛（Miffy，荷蘭文 Nijntje），用最簡潔的線條與鮮豔的色彩，陪伴了全世界好幾代的孩子。</p>
+      <a class="btn" href="#about">開始認識 →</a>
+    </div>
+    <div class="hero-art" aria-label="原創粉絲站吉祥物：小圓兔">
+      <!-- 本站原創吉祥物「小圓兔」，非官方角色圖像 -->
+      <svg viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#1d1d1d" stroke-width="5" stroke-linejoin="round">
+          <!-- 耳朵：一直一垂 -->
+          <path d="M70 95 C55 40 60 10 78 12 C95 14 95 55 92 92 Z" fill="#fff" />
+          <path d="M118 92 C130 60 160 40 178 52 C192 62 170 90 132 104 Z" fill="#fff" />
+          <path d="M76 80 C70 50 72 30 79 28 C86 30 86 55 84 80 Z" fill="#ffb7c5" stroke="none" />
+          <!-- 身體 -->
+          <ellipse cx="100" cy="195" rx="52" ry="40" fill="#2f9a4b" />
+          <!-- 頭 -->
+          <ellipse cx="100" cy="128" rx="62" ry="52" fill="#fff" />
+          <!-- 圍巾 -->
+          <path d="M55 165 Q100 185 145 165 L142 178 Q100 196 58 178 Z" fill="#f7c51e" />
+          <path d="M130 176 L138 205 L124 205 L120 180 Z" fill="#f7c51e" />
+        </g>
+        <!-- 臉 -->
+        <circle cx="78" cy="125" r="7" fill="#1d1d1d" />
+        <circle cx="122" cy="125" r="7" fill="#1d1d1d" />
+        <circle cx="80" cy="122" r="2.2" fill="#fff" />
+        <circle cx="124" cy="122" r="2.2" fill="#fff" />
+        <ellipse cx="65" cy="142" rx="10" ry="6" fill="#ffb7c5" />
+        <ellipse cx="135" cy="142" rx="10" ry="6" fill="#ffb7c5" />
+        <path d="M90 142 Q100 154 110 142" fill="none" stroke="#1d1d1d" stroke-width="4" stroke-linecap="round" />
+        <ellipse cx="100" cy="136" rx="5" ry="3.5" fill="#e2382b" />
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>認識米飛</h2>
+      <div class="about-grid">
+        <div class="card">
+          <span class="tag" style="background:var(--red)">誕生</span>
+          <h3>來自荷蘭烏特勒支</h3>
+          <p>米飛由荷蘭插畫家迪克・布魯納（Dick Bruna）於 1955 年創作，靈感據說來自他和兒子在海邊看到的一隻小兔子。</p>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--blue)">風格</span>
+          <h3>少即是多</h3>
+          <p>粗黑輪廓、平塗色塊、正面面向讀者——極簡的畫風讓小讀者能專注在故事與情感上。</p>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--green)">繪本</span>
+          <h3>方形小書</h3>
+          <p>米飛繪本多採用方正的小開本，每頁一張圖、四行押韻文字，適合親子共讀。</p>
+        </div>
+        <div class="card">
+          <span class="tag" style="background:var(--orange)">影響</span>
+          <h3>翻譯成數十種語言</h3>
+          <p>米飛系列在全球售出數千萬冊，也衍生出動畫、展覽與各式周邊商品。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <h2>小小歷史</h2>
+      <ul class="timeline">
+        <li><strong>1927</strong>迪克・布魯納出生於荷蘭烏特勒支。</li>
+        <li><strong>1955</strong>第一本米飛繪本出版，最初的造型和今天略有不同。</li>
+        <li><strong>1963</strong>米飛的造型經過調整，變成今天大家熟悉的樣子。</li>
+        <li><strong>2006</strong>位於烏特勒支、以米飛為主題的兒童博物館開幕（現為 Nijntje Museum）。</li>
+        <li><strong>2017</strong>布魯納辭世，留下陪伴無數孩子的作品。</li>
+      </ul>
+    </section>
+
+    <section id="friends" class="friends">
+      <h2>米飛的好朋友</h2>
+      <div class="friend-grid">
+        <div class="friend"><div class="dot" style="background:#fbe3a1">🐶</div><h3>史納菲 Snuffy</h3><p>忠心的小狗夥伴。</p></div>
+        <div class="friend"><div class="dot" style="background:#e9c9a5">🐻</div><h3>波里斯 Boris</h3><p>溫柔的小熊朋友。</p></div>
+        <div class="friend"><div class="dot" style="background:#ffd0dc">🐷</div><h3>波比豬 Poppy</h3><p>熱心又愛照顧人的小豬。</p></div>
+        <div class="friend"><div class="dot" style="background:#d9ecff">🐰</div><h3>梅蘭妮 Melanie</h3><p>米飛的表妹。</p></div>
+        <div class="friend"><div class="dot" style="background:#dff3e2">👵</div><h3>爺爺奶奶</h3><p>總是溫暖陪伴米飛的長輩。</p></div>
+      </div>
+    </section>
+
+    <section id="colors">
+      <h2>繪本裡的經典色彩</h2>
+      <p style="margin-bottom:20px">布魯納偏好使用少數幾種鮮明的原色，讓畫面簡單又有力量。點擊色塊可複製色碼！</p>
+      <div class="palette">
+        <div class="swatch" style="background:var(--red)" data-hex="#e2382b">紅</div>
+        <div class="swatch" style="background:var(--blue)" data-hex="#1f5fa8">藍</div>
+        <div class="swatch" style="background:var(--yellow);color:var(--ink)" data-hex="#f7c51e">黃</div>
+        <div class="swatch" style="background:var(--green)" data-hex="#2f9a4b">綠</div>
+        <div class="swatch" style="background:#8a5a2b" data-hex="#8a5a2b">棕</div>
+        <div class="swatch" style="background:#8c8c8c" data-hex="#8c8c8c">灰</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>米飛兔粉絲小站 · 以愛發電的非官方頁面</p>
+    <p>Miffy / Nijntje © Mercis bv。頁面插圖為本站原創吉祥物，非官方角色圖像。</p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.swatch').forEach(el => {
+      el.addEventListener('click', () => {
+        const hex = el.dataset.hex;
+        navigator.clipboard?.writeText(hex);
+        const old = el.textContent;
+        el.textContent = '已複製 ' + hex;
+        setTimeout(() => (el.textContent = old), 1200);
+      });
+    });
+  </script>
+</body>
+</html>
